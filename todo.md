@@ -114,6 +114,9 @@
 - [x] Implement vision feature API calls
 - [x] Set up error handling for API calls
 - [x] Implement request/response logging
+- [x] Integrate Ollama API with authentication
+- [x] Map app models to Ollama models
+- [x] Add Ollama API endpoint configuration
 
 ## Known Issues & Bugs
 - (None yet)
