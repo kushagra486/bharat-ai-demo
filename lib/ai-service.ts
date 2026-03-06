@@ -118,11 +118,11 @@ class AIService {
    */
   private mapModelToOllama(modelName: string): string {
     const modelMap: Record<string, string> = {
-      'Gemini': 'gemini',
-      'GPT-4': 'gpt-4',
-      'Claude 3': 'claude',
       'Llama 2': 'llama2',
       'Mistral': 'mistral',
+      'Neural Chat': 'neural-chat',
+      'Dolphin Mixtral': 'dolphin-mixtral',
+      'OpenChat': 'openchat',
     };
 
     return modelMap[modelName] || 'llama2'; // Default to llama2

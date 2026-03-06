@@ -8,27 +8,6 @@ export interface LLMModel {
 
 export const LLM_MODELS: LLMModel[] = [
   {
-    id: 'gemini',
-    name: 'Gemini',
-    description: 'Google\'s advanced multimodal AI model',
-    provider: 'Google',
-    icon: 'sparkles',
-  },
-  {
-    id: 'gpt4',
-    name: 'GPT-4',
-    description: 'OpenAI\'s most capable model',
-    provider: 'OpenAI',
-    icon: 'cpu',
-  },
-  {
-    id: 'claude',
-    name: 'Claude 3',
-    description: 'Anthropic\'s intelligent assistant',
-    provider: 'Anthropic',
-    icon: 'brain',
-  },
-  {
     id: 'llama',
     name: 'Llama 2',
     description: 'Meta\'s open-source language model',
@@ -41,6 +20,27 @@ export const LLM_MODELS: LLMModel[] = [
     description: 'Efficient and capable open model',
     provider: 'Mistral AI',
     icon: 'wind',
+  },
+  {
+    id: 'neural-chat',
+    name: 'Neural Chat',
+    description: 'Optimized for conversational AI',
+    provider: 'Intel',
+    icon: 'message-circle',
+  },
+  {
+    id: 'dolphin-mixtral',
+    name: 'Dolphin Mixtral',
+    description: 'High-performance mixture of experts',
+    provider: 'Cognitive Computations',
+    icon: 'brain',
+  },
+  {
+    id: 'openchat',
+    name: 'OpenChat',
+    description: 'Fast and efficient open model',
+    provider: 'OpenChat',
+    icon: 'cpu',
   },
 ];
 

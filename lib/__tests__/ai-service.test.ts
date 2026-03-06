@@ -13,23 +13,24 @@ describe('AI Service', () => {
     expect(models.length).toBeGreaterThan(0);
   });
 
-  it('should contain Gemini model', () => {
+  it('should contain Llama 2 model', () => {
     const models = aiService.getAvailableModels();
-    const gemini = models.find((m) => m.name === 'Gemini');
-    expect(gemini).toBeDefined();
-    expect(gemini?.provider).toBe('Google');
+    const llama = models.find((m) => m.name === 'Llama 2');
+    expect(llama).toBeDefined();
+    expect(llama?.provider).toBe('Meta');
   });
 
-  it('should contain GPT-4 model', () => {
+  it('should contain Mistral model', () => {
     const models = aiService.getAvailableModels();
-    const gpt4 = models.find((m) => m.name === 'GPT-4');
-    expect(gpt4).toBeDefined();
-    expect(gpt4?.provider).toBe('OpenAI');
+    const mistral = models.find((m) => m.name === 'Mistral');
+    expect(mistral).toBeDefined();
+    expect(mistral?.provider).toBe('Mistral AI');
   });
 
   it('should validate model existence', () => {
-    expect(aiService.isValidModel('Gemini')).toBe(true);
-    expect(aiService.isValidModel('GPT-4')).toBe(true);
+    expect(aiService.isValidModel('Llama 2')).toBe(true);
+    expect(aiService.isValidModel('Mistral')).toBe(true);
+    expect(aiService.isValidModel('Neural Chat')).toBe(true);
     expect(aiService.isValidModel('InvalidModel')).toBe(false);
   });
 
@@ -46,20 +47,20 @@ describe('AI Service', () => {
 
   it('should return response with correct structure', async () => {
     const response = await aiService.sendMessage('Hello', {
-      model: 'Gemini',
+      model: 'Llama 2',
     });
 
     expect(response).toHaveProperty('content');
     expect(response).toHaveProperty('model');
     expect(response).toHaveProperty('timestamp');
     expect(typeof response.content).toBe('string');
-    expect(response.model).toBe('Gemini');
+    expect(response.model).toBe('Llama 2');
     expect(typeof response.timestamp).toBe('number');
   });
 
   it('should handle demo mode gracefully', async () => {
     const response = await aiService.sendMessage('Test message', {
-      model: 'Gemini',
+      model: 'Llama 2',
     });
 
     expect(response.content).toBeDefined();
@@ -72,7 +73,7 @@ describe('AI Service', () => {
   });
 
   it('should handle audio processing', async () => {
-    const response = await aiService.processAudio('mock-audio-uri', 'Gemini');
+    const response = await aiService.processAudio('mock-audio-uri', 'Llama 2');
     expect(response).toHaveProperty('content');
     expect(response).toHaveProperty('model');
   });

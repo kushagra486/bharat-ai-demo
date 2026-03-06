@@ -25,11 +25,11 @@ describe('Ollama API Integration', () => {
   });
 
   it('should validate model names correctly', () => {
-    expect(aiService.isValidModel('Gemini')).toBe(true);
-    expect(aiService.isValidModel('GPT-4')).toBe(true);
-    expect(aiService.isValidModel('Claude 3')).toBe(true);
     expect(aiService.isValidModel('Llama 2')).toBe(true);
     expect(aiService.isValidModel('Mistral')).toBe(true);
+    expect(aiService.isValidModel('Neural Chat')).toBe(true);
+    expect(aiService.isValidModel('Dolphin Mixtral')).toBe(true);
+    expect(aiService.isValidModel('OpenChat')).toBe(true);
     expect(aiService.isValidModel('InvalidModel')).toBe(false);
   });
 
@@ -61,7 +61,7 @@ describe('Ollama API Integration', () => {
   });
 
   it('should map model names to Ollama models', async () => {
-    const models = ['Gemini', 'GPT-4', 'Claude 3', 'Llama 2', 'Mistral'];
+    const models = ['Llama 2', 'Mistral', 'Neural Chat', 'Dolphin Mixtral', 'OpenChat'];
     
     for (const model of models) {
       const response = await aiService.sendMessage('test', { model });
@@ -70,14 +70,14 @@ describe('Ollama API Integration', () => {
   });
 
   it('should include timestamp in responses', async () => {
-    const response = await aiService.sendMessage('test', { model: 'Gemini' });
+    const response = await aiService.sendMessage('test', { model: 'Llama 2' });
     expect(typeof response.timestamp).toBe('number');
     expect(response.timestamp).toBeGreaterThan(0);
   });
 
   it('should respect temperature parameter', async () => {
     const response = await aiService.sendMessage('test', {
-      model: 'Gemini',
+      model: 'Llama 2',
       temperature: 0.3,
     });
     expect(response).toBeDefined();
@@ -85,7 +85,7 @@ describe('Ollama API Integration', () => {
 
   it('should respect maxTokens parameter', async () => {
     const response = await aiService.sendMessage('test', {
-      model: 'Gemini',
+      model: 'Llama 2',
       maxTokens: 500,
     });
     expect(response).toBeDefined();
